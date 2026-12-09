@@ -1,0 +1,38 @@
+# ----- Prueba N°1: Obtener token de usuario registrado ----- 
+###
+POST http://127.0.0.1:8000/api/v1/auth/token/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "Fely",
+    "password": "Fely1234@"
+}
+
+# Regresa los siguientes códigos:
+# - 400: Validaciones según campos (Vacíos o invalidos en sus datos)
+# - 401: No autorizado si no hay sesión activa o las credenciales son invalidas (detail).
+# - 200: Devuelve token si todo esta correcto.
+
+# ----- Prueba N°2: Retorno de un nuevo token de usuario, sustituyendo el anterior  ----- 
+###
+POST http://127.0.0.1:8000/api/v1/auth/token/refresh/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Njg1NTg0OCwiaWF0IjoxNzk2NzY5NDQ4LCJqdGkiOiJkNmMwMGRmYzNiMTE0N2Y4OGZmYTJhODRkNjJiYTE1YSIsInVzZXJfaWQiOiIxIn0.TfIEV5_PWAzBpZGquiacASGheqsZgEZ-YqdjIcH8TfA"
+}
+
+# Regresa los siguientes códigos:
+# - 401: No autorizado si token-refresh no es válido. 
+# - 200: Devuelve un nuevo token-access si todo esta correcto.
+
+# ----- Prueba N°3: Verificar exposición correcta de datos de cuenta de Usuario ----- 
+###
+@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzcxMzExLCJpYXQiOjE3OTY3Njk1MTEsImp0aSI6ImViNjJhNDc5MDdiYjQ4NmE4MTA0MWFmNzZkYWRkODQxIiwidXNlcl9pZCI6IjEifQ.v53UEuw69W7x5A_TS6MDkeV5pd6Tofa4-GXYItJqi2M
+GET http://127.0.0.1:8000/api/v1/auth/profile/ HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+# Regresa los siguientes códigos:
+# - 401: No autorizado si el token es invalido o esta vencido.
+# - 200: Regresa ID, username e email de usuario.
