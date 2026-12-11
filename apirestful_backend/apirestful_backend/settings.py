@@ -146,8 +146,9 @@ REST_FRAMEWORK = {
        "rest_framework.permissions.IsAuthenticatedOrReadOnly"
     ],
 
-    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
-    "PAGE_SIZE": 1
+    # Página Estándar (No implementado)
+    # "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    # "PAGE_SIZE": 1
 }
 
 # Tiempo de duración y expiración de Token de usuario

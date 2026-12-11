@@ -1,0 +1,57 @@
+# Prueba 1: GET (Debe funcionar sin token)
+GET http://127.0.0.1:8000/api/v1/categorias/ HTTP/1.1
+Content-Type: "application/json"
+
+# Prueba 2: POST (Debe funcionar solo con un token válido)
+###
+@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDI2NjY3LCJpYXQiOjE3OTcwMjQ4NjcsImp0aSI6ImJiNjc1NDkzMjNmYTQyN2ViYmM4YTY5M2QyZDBkZTk2IiwidXNlcl9pZCI6IjEifQ.WRTgFBb67Rejcx5vjVn4GWlFbAkeJy3WcUo4uMXmsFI
+POST http://127.0.0.1:8000/api/v1/categorias/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+    "nombre": "Mapp N°1"
+}
+
+###
+POST http://127.0.0.1:8000/api/v1/categorias/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+    "nombre": "Zapp N°1"
+}
+
+# - Respuestas: 201, 400 y 401
+
+# Prueba 3: PUT
+###
+PUT http://127.0.0.1:8000/api/v1/categorias/11/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+    "nombre": "Mappa N°1"
+}
+
+# - Respuestas: 204, 401, 404
+
+# Prueba 4: PATCH
+###
+PATCH http://127.0.0.1:8000/api/v1/categorias/12/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+    "nombre": "Zappa N°1"
+}
+
+# - Respuestas: 204, 401, 404
+
+# Prueba 5: DELETE
+###
+DELETE http://127.0.0.1:8000/api/v1/categorias/3/ HTTP/1.1
+Authorization: Bearer {{Token}}
+
+# - Respuestas: 204, 401, 404
+

@@ -1,5 +1,5 @@
 # --- Modelos de Clases (Bases) ---
-# from .models import Proyecto, Categoria, Tecnologia
+from .models import Categoria
 from django.contrib.auth.models import User
 from rest_framework.validators import UniqueValidator
 
@@ -7,6 +7,21 @@ from rest_framework.validators import UniqueValidator
 from rest_framework import serializers
 from django.contrib.auth.password_validation import validate_password
 
+# -- Serializadores de Categoria y Etiqueta
+class CategoriaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Categoria
+        fields = '__all__'
+        extra_kwargs = {
+            "nombre": {
+                "error_messages": {
+                    "blank": "El campo no puede estar vacío",
+                    "required": "El nombre de usuario es obligatorio",
+                }
+            }
+        }
+
+# -- Serializadores de Registro y Usuario --
 class RegistroSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True, 
@@ -16,7 +31,6 @@ class RegistroSerializer(serializers.ModelSerializer):
             "required": "La contraseña es obligatoria",
         }
     )
-    
     
     password2 = serializers.CharField(
         write_only=True, 

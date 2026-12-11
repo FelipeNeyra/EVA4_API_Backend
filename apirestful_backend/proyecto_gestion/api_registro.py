@@ -2,15 +2,19 @@
 from rest_framework import filters, viewsets, generics, permissions
 
 # --- Paginación 
-# from .pagination import PaginacionEstandar
+from .pagination import PaginacionEstandar
 
 # --- Modelos de Clases (Bases) ---
-# from .models import Categoria, Tecnologia, Proyecto
+from .models import Categoria
 
 # --- Serializadores de Objetos ---
-# from .serializers import CategoriaSerializer, TecnologiaSerializer, ProyectoSerializer, RegistroSerializer, UsuarioSerializer
+from .serializers import CategoriaSerializer
 # --- Serializadores de registro de usuario ---
 from .serializers import RegistroSerializer, UsuarioSerializer
+
+class CategoriaViewSet(viewsets.ModelViewSet):
+    queryset = Categoria.objects.order_by('nombre')
+    serializer_class = CategoriaSerializer
 
 class RegistroViewSet(generics.CreateAPIView):
     serializer_class = RegistroSerializer
