@@ -7,7 +7,7 @@ from . import api_registro
 
 router = DefaultRouter()
 router.register('categorias', api_registro.CategoriaViewSet, basename='categoria')
-# router.register('etiquetas', api_registro.EtiquetaViewSet, basename='etiqueta')
+router.register('etiquetas', api_registro.EtiquetaViewSet, basename='etiqueta')
 # router.register('eventos', api_registro.EventoViewSet, basename='evento')
 
 urlpatterns = [

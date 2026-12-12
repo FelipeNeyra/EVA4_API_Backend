@@ -1,5 +1,5 @@
 # --- Modelos de Clases (Bases) ---
-from .models import Categoria
+from .models import Categoria, Etiqueta
 from django.contrib.auth.models import User
 from rest_framework.validators import UniqueValidator
 
@@ -11,6 +11,19 @@ from django.contrib.auth.password_validation import validate_password
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Categoria
+        fields = '__all__'
+        extra_kwargs = {
+            "nombre": {
+                "error_messages": {
+                    "blank": "El campo no puede estar vacío",
+                    "required": "El nombre de usuario es obligatorio",
+                }
+            }
+        }
+
+class EtiquetaSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Etiqueta
         fields = '__all__'
         extra_kwargs = {
             "nombre": {
@@ -69,7 +82,7 @@ class RegistroSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if attrs["password"] != attrs["password2"]:
-            raise serializers.ValidationError({"Confirmación de contraseña": "Las contraseñas no coinciden."})
+            raise serializers.ValidationError({"password2": "Las contraseñas no coinciden."})
         return attrs
 
     def create(self, validated_data):
