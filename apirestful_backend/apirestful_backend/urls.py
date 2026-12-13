@@ -22,3 +22,4 @@ urlpatterns = [
     path('api/v1/', include('proyecto_gestion.urls'))
 ]
 
+handler404 = "proyecto_gestion.views.custom404"
