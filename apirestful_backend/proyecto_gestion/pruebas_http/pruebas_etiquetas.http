@@ -1,0 +1,14 @@
+# Prueba 1: GET 
+GET http://127.0.0.1:8000/api/v1/etiquetas/ HTTP/1.1
+Content-Type: "application/json"
+
+# Prueba 2: POST
+###
+@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTk3MDYzLCJpYXQiOjE3OTcxOTUyNjMsImp0aSI6IjZjZDFhZDlmNWMyNTRlMTQ5NjQ5YzM5OGE2N2U4MzI5IiwidXNlcl9pZCI6IjEifQ.BxVnNcbRPNU7ES-ZnGlgbZ6zAmFA3QIhztYt7UkA0Rg
+POST http://127.0.0.1:8000/api/v1/etiquetas/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+    "nombre": "Lapp N°1"
+}

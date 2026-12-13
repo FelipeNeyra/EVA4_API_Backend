@@ -10,4 +10,5 @@ local_settings.py
 *.sqlite3
 *.sqlite3-journal
 media/
-staticfiles/
+/apirestful_backend/staticfiles/*
+!/apirestful_backend/staticfiles/rest_framework/
