@@ -17,3 +17,30 @@ class Etiqueta(models.Model):
 
     def __str__(self):
         return self.nombre
+
+class Evento(models.Model):
+    id = models.AutoField(db_column='id', primary_key=True)
+    titulo = models.CharField(max_length=200, validators=[MinLengthValidator(3)])
+    descripcion = models.TextField(validators=[MinLengthValidator(10)])
+    lugar = models.CharField(max_length=150, validators=[MinLengthValidator(1)])
+    categoria = models.ForeignKey(
+        Categoria,
+        on_delete=models.PROTECT,
+        related_name='eventos',
+        null=True,
+        blank=True
+    )
+    etiquetas = models.ManyToManyField(
+        Etiqueta,
+        related_name='eventos',
+        blank=True
+    )
+    organizador = models.TextField(null=True,blank=True)
+
+    def __str__(self):
+        return self.titulo
+
+    def clean(self):
+        super().clean()
+        if self.titulo:
+            self.titulo = self.name.titulo()

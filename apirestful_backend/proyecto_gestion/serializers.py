@@ -1,5 +1,5 @@
 # --- Modelos de Clases (Bases) ---
-from .models import Categoria, Etiqueta
+from .models import Categoria, Etiqueta, Evento
 from django.contrib.auth.models import User
 from rest_framework.validators import UniqueValidator
 
@@ -33,6 +33,33 @@ class EtiquetaSerializer(serializers.ModelSerializer):
                 }
             }
         }
+
+# -- Serializador de Eventos
+class EventoSerializer(serializers.ModelSerializer):
+    categoria_detalle = CategoriaSerializer(source='categoria', read_only=True)
+    etiquetas_detalle = EtiquetaSerializer(source='etiquetas', many=True, read_only=True)
+
+    class Meta:
+        model = Evento
+        fields = ['id', 'titulo', 'descripcion', 'lugar', 'categoria', 'categoria_detalle', 'etiquetas', 'etiquetas_detalle', 'organizador']
+        extra_kwargs = {
+            "titulo": {
+                "error_messages": {
+                    'blank': 'El campo no puede estar vacío',
+                }
+            },
+            "descripcion": {
+                "error_messages": {
+                    'blank': 'El campo no puede estar vacío',
+                }
+            },
+            "lugar": {
+                "error_messages": {
+                    'blank': 'El campo no puede estar vacío',
+                }
+            }
+        }
+        read_only_fields = ["organizador"]
 
 # -- Serializadores de Registro y Usuario --
 class RegistroSerializer(serializers.ModelSerializer):
