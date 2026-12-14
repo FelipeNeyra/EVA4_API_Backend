@@ -25,6 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-2(&^9*nelmk1_x8)-*c5y$9%gg4v^f=i#c1)r6ynn^v$64u853'
 
 # SECURITY WARNING: don't run with debug turned on in production!
+# DEBUG esta en falso para permitir el escaneo de parámetros y errores HTTP mediante URL
 DEBUG = False
 
 ALLOWED_HOSTS = ['.localhost', '127.0.0.1', '[::1]']
@@ -57,7 +58,9 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# Origenes permitidos por CORS
 CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:3000",
     "http://localhost:3000",
 ]
 
@@ -136,7 +139,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Configuración de Rest FRAMEWORK
+# Configuración global de proyecto con Rest FRAMEWORK
 REST_FRAMEWORK = {
     # Autenticación con token JWT
     "DEFAULT_AUTHENTICATION_CLASSES": [
@@ -144,6 +147,8 @@ REST_FRAMEWORK = {
         "rest_framework.authentication.SessionAuthentication" #API Navegable
     ],
 
+    # Permisos globales de acceso a recursos 
+    # Debe haber autenticación de usuario o solo se podrán leer los recursos
     "DEFAULT_PERMISSION_CLASSES": [
        "rest_framework.permissions.IsAuthenticatedOrReadOnly"
     ],

@@ -35,6 +35,7 @@ class EtiquetaSerializer(serializers.ModelSerializer):
         }
 
 # -- Serializador de Eventos
+# Los detalles anidados complementan los IDs y son únicamente de salida.
 class EventoSerializer(serializers.ModelSerializer):
     categoria_detalle = CategoriaSerializer(source='categoria', read_only=True)
     etiquetas_detalle = EtiquetaSerializer(source='etiquetas', many=True, read_only=True)
@@ -59,10 +60,12 @@ class EventoSerializer(serializers.ModelSerializer):
                 }
             }
         }
+        # La propiedad del evento se obtiene del token, nunca de la entrada JSON.
         read_only_fields = ["organizador"]
 
 # -- Serializadores de Registro y Usuario --
 class RegistroSerializer(serializers.ModelSerializer):
+    # La contraseña se valida y nunca se incluye en la respuesta.
     password = serializers.CharField(
         write_only=True, 
         validators=[validate_password],
@@ -108,12 +111,14 @@ class RegistroSerializer(serializers.ModelSerializer):
         }
 
     def validate(self, attrs):
+        # Rechaza el registro si la confirmación no coincide.
         if attrs["password"] != attrs["password2"]:
             raise serializers.ValidationError({"password2": "Las contraseñas no coinciden."})
         return attrs
 
     def create(self, validated_data):
         validated_data.pop("password2")
+        # create_user aplica el hash de Django antes de persistir la contraseña.
         return User.objects.create_user(**validated_data) # create_user: Cifra la contraseña
 
 class UsuarioSerializer(serializers.ModelSerializer):

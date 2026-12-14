@@ -28,7 +28,7 @@ Content-Type: application/json
 
 # ----- Prueba N°3: Verificar exposición correcta de datos de cuenta de Usuario ----- 
 ###
-@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzcxMzExLCJpYXQiOjE3OTY3Njk1MTEsImp0aSI6ImViNjJhNDc5MDdiYjQ4NmE4MTA0MWFmNzZkYWRkODQxIiwidXNlcl9pZCI6IjEifQ.v53UEuw69W7x5A_TS6MDkeV5pd6Tofa4-GXYItJqi2M
+@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjAxMDg2LCJpYXQiOjE3OTcxOTkyODYsImp0aSI6Ijk2ZDg5OGYzOTQ5YTQ2MzZiZDc2YmUxMzMyNmU1YWY2IiwidXNlcl9pZCI6IjEifQ.UXzvsr5vfhgClrMcScqgzTEt6TeUbt8INVzu2wyzav8
 GET http://127.0.0.1:8000/api/v1/auth/profile/ HTTP/1.1
 Accept: application/json
 Authorization: Bearer {{Token}}

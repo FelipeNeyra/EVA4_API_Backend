@@ -10,5 +10,5 @@ local_settings.py
 *.sqlite3
 *.sqlite3-journal
 media/
-/apirestful_backend/staticfiles/*
-!/apirestful_backend/staticfiles/rest_framework/
+staticfiles/
+Explicación_Campos_EVA4_Backend.docx

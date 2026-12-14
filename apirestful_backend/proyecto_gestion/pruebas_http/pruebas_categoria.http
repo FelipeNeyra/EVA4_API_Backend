@@ -4,7 +4,7 @@ Content-Type: "application/json"
 
 # Prueba 2: POST (Debe funcionar solo con un token válido)
 ###
-@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MTE5MjY0LCJpYXQiOjE3OTcxMTc0NjQsImp0aSI6IjYwMDEyYjQyZmFkYzQzMDk5MDIxNWU0MTkzYjE2YWNjIiwidXNlcl9pZCI6IjEifQ.eel8F0dLGV3LILYrXRQuMLSJaqg7wRWoTFNVGIJK-eg
+@Token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjAxMDg2LCJpYXQiOjE3OTcxOTkyODYsImp0aSI6Ijk2ZDg5OGYzOTQ5YTQ2MzZiZDc2YmUxMzMyNmU1YWY2IiwidXNlcl9pZCI6IjEifQ.UXzvsr5vfhgClrMcScqgzTEt6TeUbt8INVzu2wyzav8
 POST http://127.0.0.1:8000/api/v1/categorias/ HTTP/1.1
 Content-Type: application/json
 Authorization: Bearer {{Token}}
@@ -34,7 +34,7 @@ Authorization: Bearer {{Token}}
     "nombre": "Mappa N°1"
 }
 
-# - Respuestas: 204, 401, 404
+# - Respuestas: 201, 401, 404
 
 # Prueba 4: PATCH
 ###
@@ -46,7 +46,7 @@ Authorization: Bearer {{Token}}
     "nombre": "Zappa N°1"
 }
 
-# - Respuestas: 204, 401, 404
+# - Respuestas: 201, 401, 404
 
 # Prueba 5: DELETE
 ###
